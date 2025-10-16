@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="bmi-main">
+        <section class="bmi-card">
+            <h1>BMI Calculator</h1>
+            <form method="POST" class="bmi-form">
+                <input type="number" step="0.1" name="height" id="height" placeholder="Height (cm)" required>
+                <input type="number" step="0.1" name="weight" id="weight" placeholder="Weight (kg)" required>
+                <button type="submit">Calculate</button>
+            </form>
+            {% if bmi %}
+            <div class="bmi-result" style="border-color: {{ color }};">
+                <div class="bmi-value">{{ bmi }}</div>
+                <div class="bmi-category" style="color: {{ color }};">{{ category }}</div>
+            </div>
+            {% elif category %}
+            <div class="bmi-result" style="border-color: gray;">
+                <div class="bmi-category" style="color: gray;">{{ category }}</div>
+            </div>
+            {% endif %}
+        </section>
+        <footer class="bmi-footer">
+            <small>Simple, minimal BMI calculator &copy; 2025</small>
+        </footer>
+    </main>
+</body>
+</html>
